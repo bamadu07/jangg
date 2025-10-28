@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programmes - Complexe Éducatif Fawade Seck, Ngallèle, Saint-Louis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --primary-dark: #1b5e20;
+            --primary-light: #4caf50;
+            --secondary-color: #ffffff;
+            --secondary-dark: #f5f5f5;
+            --accent-color: #388e3c;
+            --light-color: #f8f9fa;
+            --dark-color: #1b5e20;
+            --text-color: #333333;
+            --white: #ffffff;
+            --gray-light: #e8f5e9;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --border-radius: 12px;
+            --gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary-color) 0%, var(--secondary-dark) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--dark-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.4);
+        }
+
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo-text span {
+            color: var(--primary-light);
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.9) 0%, rgba(27, 94, 32, 0.95) 100%), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 180px 0 100px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Classes Overview */
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .class-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .class-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .class-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .class-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .class-card:hover .class-image img {
+            transform: scale(1.1);
+        }
+
+        .class-content {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .class-level {
+            display: inline-block;
+            background: var(--gradient);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .class-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Program Tabs */
+        .program-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .program-tab {
+            padding: 15px 30px;
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .program-tab:hover,
+        .program-tab.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Program Details */
+        .program-details {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 50px;
+            display: none;
+        }
+
+        .program-details.active {
+            display: block;
+        }
+
+        .program-hero {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .program-hero-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: var(--white);
+        }
+
+        .program-hero-content h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .program-info {
+            padding: 50px;
+        }
+
+        .program-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .overview-item {
+            text-align: center;
+            padding: 25px;
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .overview-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .overview-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+        }
+
+        .program-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+        }
+
+        .program-description h3,
+        .program-curriculum h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .curriculum-list {
+            list-style: none;
+        }
+
+        .curriculum-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .curriculum-list li:last-child {
+            border-bottom: none;
+        }
+
+        .subject-name {
+            font-weight: 500;
+        }
+
+        .subject-hours {
+            color: var(--primary-light);
+            font-size: 0.9rem;
+        }
+
+        /* Activities */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .activity-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .activity-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 80px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary-light);
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: var(--transition);
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-menu li {
+                margin: 20px 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .page-header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .program-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .program-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">Complexe Éducatif <span>Fawade Seck</span></div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                    <li><a href="programmes.html" class="active">Programmes</a></li>
+                    <li><a href="admissions.html">Admissions</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Nos Programmes</h1>
+            <p>Découvrez nos cycles et filières d'excellence du préscolaire à la Terminale à Ngallèle, Saint-Louis</p>
+        </div>
+    </section>
+
+    <!-- Classes Overview -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Nos Cycles Scolaires</h2>
+            <div class="classes-grid">
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1519452635269-0c7d6839cffd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Préscolaire">
+                    </div>
+                    <div class="class-content">
+                        <div class="class-level">Préscolaire</div>
+                        <h3>Maternelle</h3>
+                        <p>De la petite section à la grande section - Éveil et développement des compétences fondamentales</p>
+                        <div class="class-list">
+                            <p><strong>Classes :</strong> PS, MS, GS</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Primaire">
+                    </div>
+                    <div class="class-content">
+                        <div class="class-level">Primaire</div>
+                        <h3>Élémentaire</h3>
+                        <p>Du CI au CM2 - Acquisition des bases fondamentales et préparation au collège</p>
+                        <div class="class-list">
+                            <p><strong>Classes :</strong> CI, CP, CE1, CE2, CM1, CM2</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Secondaire">
+                    </div>
+                    <div class="class-content">
+                        <div class="class-level">Secondaire</div>
+                        <h3>Collège & Lycée</h3>
+                        <p>De la 6ème à la Terminale - Préparation au BFEM et au Baccalauréat</p>
+                        <div class="class-list">
+                            <p><strong>Classes :</strong> 6ème à Terminale</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Tabs -->
+    <section class="section" style="background-color: var(--light-color);">
+        <div class="container">
+            <h2 class="section-title">Nos Filières du Secondaire</h2>
+            <div class="program-tabs">
+                <div class="program-tab active" data-tab="scientifique">Série Scientifique (S)</div>
+                <div class="program-tab" data-tab="litteraire">Série Littéraire (L)</div>
+            </div>
+
+            <!-- Série Scientifique -->
+            <div class="program-details active" id="scientifique">
+                <div class="program-hero">
+                    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Série Scientifique">
+                    <div class="program-hero-content">
+                        <h2>Série Scientifique (S)</h2>
+                        <p>Formation d'excellence pour les esprits analytiques et scientifiques</p>
+                    </div>
+                </div>
+                <div class="program-info">
+                    <div class="program-overview">
+                        <div class="overview-item">
+                            <div class="overview-icon">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <h4>Laboratoires équipés</h4>
+                            <p>Équipements modernes pour les travaux pratiques</p>
+                        </div>
+                        <div class="overview-item">
+                            <div class="overview-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>94% de réussite</h4>
+                            <p>Au baccalauréat scientifique</p>
+                        </div>
+                        <div class="overview-item">
+                            <div class="overview-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h4>Poursuites d'études</h4>
+                            <p>Médecine, ingénierie, sciences</p>
+                        </div>
+                    </div>
+
+                    <div class="program-content">
+                        <div class="program-description">
+                            <h3>Description de la Série</h3>
+                            <p>La série Scientifique au Complexe Éducatif Fawade Seck offre une formation rigoureuse et complète qui prépare les élèves aux études supérieures dans les domaines scientifiques, médicaux et technologiques. Notre programme suit le curriculum national tout en offrant un enseignement approfondi.</p>
+                            <p>Les élèves bénéficient d'un enseignement renforcé en mathématiques, sciences physiques et sciences de la vie et de la Terre, avec un accent particulier sur la méthodologie scientifique et la résolution de problèmes complexes adaptés au contexte sénégalais.</p>
+                            
+                            <h3>Débouchés et Perspectives</h3>
+                            <ul>
+                                <li>Études médicales et paramédicales</li>
+                                <li>Écoles d'ingénieurs et formations techniques</li>
+                                <li>Licences et masters en sciences fondamentales</li>
+                                <li>Formations en technologies et innovation</li>
+                            </ul>
+                        </div>
+                        <div class="program-curriculum">
+                            <h3>Programme Principal</h3>
+                            <ul class="curriculum-list">
+                                <li>
+                                    <span class="subject-name">Mathématiques</span>
+                                    <span class="subject-hours">6h/semaine</span>
+                                </li>
+                                <li>
+                                    <span class="subject-name">Sciences Physiques</span>
+                                    <span class="subject-hours">5h/semaine</span>
+                                </li>
+                                <li>
+                                    <span class="subject-name">SVT</span>
+                                    <span class="subject-hours">4h/semaine</span>
+                                </li>
+                                <li>
+                                    <span class="subject-name">Philosophie</span>
+                                    <span class="subject-hours">3h/semaine</span>
+                                </li>
+                                <li>
+                                    <span class="subject-name">Langues vivantes</span>
+                                    <span class="subject-hours">4h/semaine</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Série Littéraire -->
+            <div class="program-details" id="litteraire">
+                <div class="program-hero">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Série Littéraire">
+                    <div class="program-hero-content">
+                        <h2>Série Littéraire (L)</h2>
+                        <p>Formation complète pour les esprits créatifs et humanistes</p>
+                    </div>
+                </div>
+                <div class="program-info">
+                    <div class="program-overview">
+                        <div class="overview-item">
+                            <div class="overview-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h4>Bibliothèque riche</h4>
+                            <p>Plus de 5 000 ouvrages en français et langues</p>
+                        </div>
+                        <div class="overview-item">
+                            <div class="overview-icon">
+                                <i class="fas fa-theater-masks"></i>
+                            </div>
+                            <h4>Ateliers créatifs</h4>
+                            <p>Théâtre, écriture, débat, journalisme</p>
+                        </div>
+                        <div class="overview-item">
+                            <div class="overview-icon">
+                                <i class="fas fa-globe-europe"></i>
+                            </div>
+                            <h4>3 langues vivantes</h4>
+                            <p>Anglais, Espagnol, Arabe</p>
+                        </div>
+                    </div>
+
+                    <div class="program-content">
+                        <div class="program-description">
+                            <h3>Description de la Série</h3>
+                            <p>La série Littéraire au Complexe Éducatif Fawade Seck offre une formation humaniste complète qui développe l'esprit critique, la créativité et les compétences d'analyse. Notre programme valorise l'expression écrite et orale, l'ouverture culturelle et la réflexion philosophique dans le contexte sénégalais.</p>
+                            <p>Les élèves explorent la littérature, les langues, la philosophie et les sciences humaines avec des enseignants passionnés qui les accompagnent dans leur développement intellectuel et personnel.</p>
+                            
+                            <h3>Débouchés et Perspectives</h3>
+                            <ul>
+                                <li>Études de lettres, langues et communication</li>
+                                <li>Droit et sciences politiques</li>
+                                <li>Sciences humaines et sociales</li>
+                                <li>Métiers de l'enseignement et de la culture</li>
+                            </ul>
+                        </div>
+                        <div class="program-curriculum">
+                            <h3>Programme Principal</h3>
+                            <ul class="curriculum-list">
+                                <li>
+                                    <span class="subject-name">Littérature</span>
+                                    <span class="subject-hours">6h/semaine</span>
+                                </li>
+                                <li>
+                                    <span class="subject-name">Philosophie</span>
+                                    <span class="subject-hours">5h/semaine</span>
+                                </li>
+                                <li>
+                                    <span class="subject-name">Langues vivantes</span>
+                                    <span class="subject-hours">5h/semaine</span>
+                                </li>
+                                <li>
+                                    <span class="subject-name">Histoire-Géographie</span>
+                                    <span class="subject-hours">5h/semaine</span>
+                                </li>
+                                <li>
+                                    <span class="subject-name">Mathématiques</span>
+                                    <span class="subject-hours">3h/semaine</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Activités Parascolaires</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h3>Sports</h3>
+                    <p>Football, basketball, athlétisme, natation - Compétitions inter-classes et tournois régionaux</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Arts & Culture</h3>
+                    <p>Club théâtre, chorale, danse traditionnelle, arts plastiques - Spectacles annuels</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Science & Techno</h3>
+                    <p>Club robotique, programmation, olympiades scientifiques - Projets innovants</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Engagement Social</h3>
+                    <p>Actions citoyennes, protection environnementale, bénévolat - Sensibilisation communautaire</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Complexe Éducatif Fawade Seck</h3>
+                    <p>Établissement privé d'excellence à Ngallèle, Saint-Louis, formant les leaders de demain depuis 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                        <li><a href="a-propos.html"><i class="fas fa-chevron-right"></i> À propos</a></li>
+                        <li><a href="programmes.html"><i class="fas fa-chevron-right"></i> Programmes</a></li>
+                        <li><a href="admissions.html"><i class="fas fa-chevron-right"></i> Admissions</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Cité Santé - Route de Maka Toubé, Ngallèle, Saint-Louis, Sénégal</a></li>
+                        <li><a href="tel:+221775633630"><i class="fas fa-phone"></i> 77 563 36 30</a></li>
+                        <li><a href="mailto:collegefawadeseck@gmail.com"><i class="fas fa-envelope"></i> collegefawadeseck@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Complexe Éducatif Fawade Seck, Ngallèle, Saint-Louis. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Program tabs
+        const tabs = document.querySelectorAll('.program-tab');
+        const programs = document.querySelectorAll('.program-details');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and programs
+                tabs.forEach(t => t.classList.remove('active'));
+                programs.forEach(p => p.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding program
+                tab.classList.add('active');
+                const tabId = tab.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
